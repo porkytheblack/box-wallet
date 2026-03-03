@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Agentic Coding — dterminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#080808;--surface:#101010;--surface2:#161616;
+  --border:#1C1C1C;--border2:#282828;
+  --text:#E4E4E4;--dim:#666;--muted:#333;
+  --orange:#FF6B2B;--orange-dim:#FF6B2B18;--orange-mid:#FF6B2B55;
+  --green:#22C55E;--blue:#4A9EFF;--purple:#A855F7;
+  --mono:'JetBrains Mono',monospace;
+  --display:'Bebas Neue',sans-serif;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--mono);}
+
+/* ── DECK SHELL ── */
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden;}
+
+/* ── SLIDES ── */
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease;
+  transform:translateX(40px);
+  padding:60px 72px;
+  background:var(--bg);
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0);}
+.slide.exit{opacity:0;transform:translateX(-40px);}
+
+/* ── NAV BAR ── */
+.nav-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:99;
+  height:44px;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+}
+.nav-slides{display:flex;gap:6px;align-items:center;}
+.nav-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--muted);cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.nav-dot.active{background:var(--orange);transform:scale(1.4);}
+.nav-info{font-size:9px;color:var(--dim);letter-spacing:.18em;}
+.nav-keys{font-size:9px;color:var(--muted);letter-spacing:.12em;}
+
+/* ── GRAIN OVERLAY ── */
+.deck::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:998;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  background-size:180px;opacity:.4;
+}
+
+/* ── SLIDE LABEL ── */
+.slide-label{font-size:9px;color:var(--dim);letter-spacing:.22em;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.slide-label::before{content:'';display:inline-block;width:18px;height:1px;background:var(--orange);}
+
+/* ── TYPOGRAPHY ── */
+.d-display{font-family:var(--display);line-height:.88;letter-spacing:.03em;}
+.d-h1{font-family:var(--display);letter-spacing:.03em;line-height:.9;}
+.d-mono{font-family:var(--mono);}
+.accent{color:var(--orange);}
+.dim{color:var(--dim);}
+
+/* ── SLIDE 1: INTRO ── */
+#s1{justify-content:center;}
+.s1-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;height:100%;align-items:center;}
+.s1-left{}
+.s1-eyebrow{font-size:9px;color:var(--orange);letter-spacing:.25em;margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+.s1-eyebrow::after{content:'';flex:1;max-width:50px;height:1px;background:var(--orange-mid);}
+.s1-title{font-family:var(--display);font-size:clamp(72px,8vw,120px);line-height:.85;letter-spacing:.04em;margin-bottom:28px;}
+.s1-sub{font-size:13px;color:var(--dim);line-height:1.8;max-width:380px;}
+.s1-meta{margin-top:48px;display:flex;gap:16px;align-items:center;}
+.s1-chip{padding:5px 12px;border:1px solid var(--border2);font-size:9px;color:var(--muted);letter-spacing:.12em;}
+.s1-right{display:flex;justify-content:flex-end;align-items:center;}
+.s1-art{
+  width:340px;height:340px;
+  border:1px solid var(--border2);
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);
+  overflow:hidden;
+}
+.s1-art-inner{
+  position:relative;
+  width:160px;height:160px;
+  border:1px solid var(--orange);
+  display:flex;align-items:center;justify-content:center;
+}
+.s1-art-letter{font-family:var(--display);font-size:110px;color:var(--orange);line-height:1;}
+.s1-corner{position:absolute;width:8px;height:8px;background:var(--orange);}
+.s1-corner.tl{top:-4px;left:-4px;}
+.s1-corner.tr{top:-4px;right:-4px;}
+.s1-corner.bl{bottom:-4px;left:-4px;}
+.s1-corner.br{bottom:-4px;right:-4px;}
+.s1-scan{
+  position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+  animation:scan 3s linear infinite;
+}
+@keyframes scan{0%{top:0;}100%{top:100%;}}
+.s1-grid-lines{position:absolute;inset:0;opacity:.08;}
+.s1-grid-lines::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,var(--orange) 0,var(--orange) 1px,transparent 1px,transparent 30px),repeating-linear-gradient(90deg,var(--orange) 0,var(--orange) 1px,transparent 1px,transparent 30px);}
+.s1-dterminal{position:absolute;bottom:16px;right:16px;font-size:9px;color:var(--muted);letter-spacing:.15em;}
+
+/* ── SLIDE 2: THE SHIFT ── */
+#s2{justify-content:space-between;}
+.s2-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:32px;}
+.s2-left{display:flex;flex-direction:column;justify-content:center;gap:2px;}
+.s2-right{display:flex;flex-direction:column;justify-content:center;gap:2px;}
+.shift-card{padding:28px 32px;background:var(--surface);}
+.shift-card.old{border-left:2px solid var(--muted);}
+.shift-card.new{border-left:2px solid var(--orange);}
+.shift-era{font-size:9px;letter-spacing:.2em;margin-bottom:14px;}
+.shift-era.old{color:var(--muted);}
+.shift-era.new{color:var(--orange);}
+.shift-title{font-family:var(--display);font-size:28px;letter-spacing:.04em;margin-bottom:12px;line-height:1;}
+.shift-title.old{color:var(--muted);}
+.shift-title.new{color:var(--text);}
+.shift-desc{font-size:12px;color:var(--dim);line-height:1.8;}
+.shift-arrow{
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:var(--orange);
+  padding:20px;
+  background:var(--orange-dim);
+  border:1px solid var(--orange-mid);
+}
+.s2-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:24px;}
+.stat-box{background:var(--surface);padding:20px 24px;}
+.stat-num{font-family:var(--display);font-size:40px;color:var(--orange);line-height:1;}
+.stat-label{font-size:9px;color:var(--dim);letter-spacing:.15em;margin-top:6px;}
+
+/* ── SLIDE 3: TOOLS ── */
+#s3{justify-content:flex-start;}
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+  margin-top:32px;
+  flex:1;
+}
+.tool-card-slide{
+  background:var(--surface);
+  padding:28px 24px;
+  display:flex;flex-direction:column;
+  gap:12px;
+  position:relative;
+  overflow:hidden;
+  cursor:default;
+  transition:background .2s;
+}
+.tool-card-slide:hover{background:var(--surface2);}
+.tool-card-slide::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--orange);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .25s ease;
+}
+.tool-card-slide:hover::before{transform:scaleX(1);}
+.tool-num{font-size:9px;color:var(--muted);letter-spacing:.15em;}
+.tool-name-big{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:var(--text);line-height:1;}
+.tool-maker{font-size:9px;color:var(--dim);letter-spacing:.1em;}
+.tool-desc-slide{font-size:11px;color:var(--dim);line-height:1.7;margin-top:4px;}
+.tool-tag{
+  display:inline-block;padding:3px 8px;
+  border:1px solid var(--border2);
+  font-size:9px;color:var(--muted);letter-spacing:.1em;
+  margin-top:auto;
+}
+.tool-tag.terminal{border-color:var(--orange-mid);color:var(--orange);}
+.tool-tag.editor{border-color:#4A9EFF33;color:var(--blue);}
+.tool-tag.web{border-color:#22C55E33;color:var(--green);}
+.tool-tag.infra{border-color:#A855F733;color:var(--purple);}
+
+/* ── SLIDE 4: CONCEPTS ── */
+#s4{justify-content:flex-start;}
+.concepts-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:2px;
+  margin-top:24px;
+  flex:1;
+}
+.concept-card{
+  background:var(--surface);
+  padding:24px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  position:relative;
+  overflow:hidden;
+}
+.concept-card.span2{grid-column:span 2;}
+.concept-icon{font-size:28px;margin-bottom:4px;}
+.concept-title{font-family:var(--display);font-size:32px;letter-spacing:.04em;line-height:1;}
+.concept-desc{font-size:11px;color:var(--dim);line-height:1.75;max-width:440px;}
+.concept-detail{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;
+}
+.concept-pill{
+  padding:4px 10px;border:1px solid var(--border2);
+  font-size:9px;color:var(--dim);letter-spacing:.1em;
+}
+.concept-bg-num{
+  position:absolute;right:24px;bottom:-10px;
+  font-family:var(--display);font-size:100px;
+  color:var(--border2);line-height:1;pointer-events:none;
+}
+/* sub-agent visual */
+.subagent-visual{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+.agent-node{
+  width:36px;height:36px;border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--dim);
+  position:relative;
+}
+.agent-node.main{border-color:var(--orange);color:var(--orange);}
+.agent-node.sub{border-color:var(--border2);}
+.agent-conn{font-size:12px;color:var(--muted);}
+
+/* memory bar */
+.memory-bar{
+  display:flex;gap:2px;margin-top:12px;height:8px;
+}
+.mem-seg{height:100%;}
+.ctx-bar{
+  display:flex;height:12px;gap:0;margin-top:12px;
+  border:1px solid var(--border2);
+  overflow:hidden;
+}
+.ctx-used{background:var(--orange);transition:width .5s;}
+.ctx-free{background:var(--surface2);flex:1;}
+.ctx-label{display:flex;justify-content:space-between;font-size:9px;color:var(--dim);letter-spacing:.1em;margin-top:6px;}
+
+/* ── SLIDE 5: LET'S BUILD ── */
+#s5{
+  justify-content:center;align-items:center;
+  text-align:center;
+  background:var(--bg);
+  position:relative;overflow:hidden;
+}
+.s5-bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,var(--border) 0,var(--border) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(90deg,var(--border) 0,var(--border) 1px,transparent 1px,transparent 60px);
+  opacity:.4;
+}
+.s5-orange-glow{
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--orange-mid) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:breathe 4s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:.8;transform:translate(-50%,-50%) scale(1.08);}}
+.s5-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;}
+.s5-eyebrow{font-size:10px;color:var(--orange);letter-spacing:.3em;margin-bottom:20px;}
+.s5-title{font-family:var(--display);font-size:clamp(90px,12vw,160px);line-height:.85;letter-spacing:.05em;margin-bottom:4px;}
+.s5-sub-title{font-family:var(--display);font-size:clamp(50px,6vw,80px);line-height:1;letter-spacing:.04em;color:var(--dim);margin-bottom:40px;}
+.s5-box-lockup{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 32px;
+  border:1px solid var(--orange);
+  background:var(--orange-dim);
+  margin-bottom:40px;
+}
+.s5-box-mark{
+  width:40px;height:40px;
+  border:2px solid var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--orange);
+}
+.s5-box-name{font-family:var(--display);font-size:36px;color:var(--orange);letter-spacing:.1em;}
+.s5-box-sub{font-size:11px;color:var(--dim);letter-spacing:.1em;line-height:1.6;}
+.s5-tools-row{display:flex;gap:8px;align-items:center;}
+.s5-tool-chip{
+  padding:5px 14px;border:1px solid var(--border2);
+  font-size:9px;color:var(--muted);letter-spacing:.15em;
+}
+.s5-tool-chip.highlight{border-color:var(--orange-mid);color:var(--orange);}
+
+/* ── PROGRESS LINE ── */
+.progress-line{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--orange);
+  transition:width .35s ease;
+  z-index:999;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.slide.active .anim{animation:fadeUp .4s ease forwards;opacity:0;}
+.slide.active .anim:nth-child(1){animation-delay:.05s;}
+.slide.active .anim:nth-child(2){animation-delay:.12s;}
+.slide.active .anim:nth-child(3){animation-delay:.19s;}
+.slide.active .anim:nth-child(4){animation-delay:.26s;}
+.slide.active .anim:nth-child(5){animation-delay:.33s;}
+.slide.active .anim:nth-child(6){animation-delay:.40s;}
+.slide.active .anim:nth-child(7){animation-delay:.47s;}
+.slide.active .anim:nth-child(8){animation-delay:.54s;}
+
+/* pulse dot */
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.2;}}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 1.4s infinite;display:inline-block;}
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="progress-line" id="progressLine"></div>
+
+  <!-- ═══════════════════════════════════════
+       SLIDE 1: INTRODUCTION
+  ═══════════════════════════════════════ -->
+  <div class="slide active" id="s1">
+    <div class="s1-grid">
+      <div class="s1-left">
+        <div class="s1-eyebrow anim">DTERMINAL / 2025</div>
+        <div class="s1-title anim">AGENTIC<br><span class="accent">CODING</span></div>
+        <div class="s1-sub anim">
+          How AI agents are changing the way software gets built — and the tools that make it real.
+        </div>
+        <div class="s1-meta anim">
+          <div class="s1-chip">DON · DTERMINAL</div>
+          <div class="s1-chip">GLOVE DEMO</div>
+          <div class="pulse-dot" style="margin-left:4px;"></div>
+        </div>
+      </div>
+      <div class="s1-right anim">
+        <div class="s1-art">
+          <div class="s1-grid-lines"></div>
+          <div class="s1-scan"></div>
+          <div class="s1-art-inner">
+            <div class="s1-corner tl"></div>
+            <div class="s1-corner tr"></div>
+            <div class="s1-corner bl"></div>
+            <div class="s1-corner br"></div>
+            <div class="s1-art-letter">A</div>
+          </div>
+          <div class="s1-dterminal">DTERMINAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SLIDE 2: THE SHIFT
+  ═══════════════════════════════════════ -->
+  <div class="slide" id="s2">
+    <div class="slide-label anim">02 — THE SHIFT</div>
+    <div class="d-h1 anim" style="font-size:clamp(48px,5vw,72px);">THE SHIFT TO<br><span class="accent">AGENTIC CODING</span></div>
+
+    <div class="s2-body">
+      <div class="s2-left">
+        <div class="shift-card old anim">
+          <div class="shift-era old">BEFORE</div>
+          <div class="shift-title old">AUTOCOMPLETE</div>
+          <div class="shift-desc">You write code. The model suggests the next line. You're still the one driving. The agent is a smarter spell-checker.</div>
+        </div>
+        <div class="shift-card old anim" style="margin-top:2px;">
+          <div class="shift-era old">THEN</div>
+          <div class="shift-title old">CHAT-ASSISTED</div>
+          <div class="shift-desc">You describe the problem. The model writes a block. You copy, paste, debug. Still a hand-off loop with friction.</div>
+        </div>
+      </div>
+
+      <div class="s2-right">
+        <div class="shift-arrow anim">→</div>
+        <div class="shift-card new anim" style="flex:1;">
+          <div class="shift-era new">NOW</div>
+          <div class="shift-title new">AGENTIC</div>
+          <div class="shift-desc">You describe the outcome. The agent plans, writes, runs, reads errors, and iterates — autonomously. You review and steer. The loop has collapsed.</div>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="padding:4px 10px;border:1px solid var(--orange-mid);font-size:9px;color:var(--orange);letter-spacing:.1em;">PLANS</div>
+            <div style="padding:4px 10px;border:1px solid var(--orange-mid);font-size:9px;color:var(--orange);letter-spacing:.1em;">WRITES</div>
+            <div style="padding:4px 10px;border:1px solid var(--orange-mid);font-size:9px;color:var(--orange);letter-spacing:.1em;">RUNS</div>
+            <div style="padding:4px 10px;border:1px solid var(--orange-mid);font-size:9px;color:var(--orange);letter-spacing:.1em;">DEBUGS</div>
+            <div style="padding:4px 10px;border:1px solid var(--orange-mid);font-size:9px;color:var(--orange);letter-spacing:.1em;">ITERATES</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s2-stat-row">
+      <div class="stat-box anim">
+        <div class="stat-num">10×</div>
+        <div class="stat-label">VELOCITY INCREASE</div>
+      </div>
+      <div class="stat-box anim">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">PARALLEL TASKS</div>
+      </div>
+      <div class="stat-box anim">
+        <div class="stat-num">1</div>
+        <div class="stat-label">PERSON. FULL STACK.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SLIDE 3: TOOLS
+  ═══════════════════════════════════════ -->
+  <div class="slide" id="s3">
+    <div class="slide-label anim">03 — TOOLS</div>
+    <div class="d-h1 anim" style="font-size:clamp(40px,4.5vw,64px);">HOW TO<br><span class="accent">GET STARTED</span></div>
+
+    <div class="tools-grid">
+      <div class="tool-card-slide anim">
+        <div class="tool-num">01</div>
+        <div class="tool-name-big">CLAUDE<br>CODE</div>
+        <div class="tool-maker">ANTHROPIC</div>
+        <div class="tool-desc-slide">Terminal-native agentic coding. Reads your codebase, plans changes, runs bash, self-corrects. The one we're using today.</div>
+        <div class="tool-tag terminal">TERMINAL</div>
+      </div>
+      <div class="tool-card-slide anim">
+        <div class="tool-num">02</div>
+        <div class="tool-name-big">OPEN<br>CODE</div>
+        <div class="tool-maker">OPENCODE.AI</div>
+        <div class="tool-desc-slide">Open-source Claude Code alternative. Multi-model support. Runs in your terminal. Full agentic loop.</div>
+        <div class="tool-tag terminal">TERMINAL</div>
+      </div>
+      <div class="tool-card-slide anim">
+        <div class="tool-num">03</div>
+        <div class="tool-name-big">CODEX</div>
+        <div class="tool-maker">OPENAI</div>
+        <div class="tool-desc-slide">Cloud-based agent. Spins up sandboxed environments per task. Strong on long multi-file refactors.</div>
+        <div class="tool-tag web">CLOUD</div>
+      </div>
+      <div class="tool-card-slide anim">
+        <div class="tool-num">04</div>
+        <div class="tool-name-big">CURSOR</div>
+        <div class="tool-maker">ANYSPHERE</div>
+        <div class="tool-desc-slide">VS Code fork with deep AI integration. Great for devs who want to stay in a familiar editor with agentic features layered in.</div>
+        <div class="tool-tag editor">EDITOR</div>
+      </div>
+      <div class="tool-card-slide anim">
+        <div class="tool-num">05</div>
+        <div class="tool-name-big">CONDUCTOR</div>
+        <div class="tool-maker">CONDUCTOR.BUILD</div>
+        <div class="tool-desc-slide">Orchestrates multiple agents across a codebase. Think project manager layer on top of code agents.</div>
+        <div class="tool-tag infra">ORCHESTRATION</div>
+      </div>
+      <div class="tool-card-slide anim">
+        <div class="tool-num">06</div>
+        <div class="tool-name-big">VIBE<br>KANBAN</div>
+        <div class="tool-maker">VIBEKANBAN.COM</div>
+        <div class="tool-desc-slide">Task board wired to code agents. Each card is a task that an agent can pick up and execute autonomously.</div>
+        <div class="tool-tag web">WEB</div>
+      </div>
+      <div class="tool-card-slide anim" style="grid-column:span 2;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div class="tool-num">07</div>
+            <div class="tool-name-big">ANTIGRAVITY</div>
+            <div class="tool-maker">ANTIGRAVITY.AI</div>
+            <div class="tool-desc-slide">Deploys and runs your code agents in the cloud. Persistent background agents that keep working when your laptop is closed.</div>
+          </div>
+          <div class="tool-tag infra" style="align-self:flex-start;margin-top:8px;">CLOUD INFRA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SLIDE 4: CONCEPTS
+  ═══════════════════════════════════════ -->
+  <div class="slide" id="s4">
+    <div class="slide-label anim">04 — CONCEPTS</div>
+    <div class="d-h1 anim" style="font-size:clamp(32px,3.5vw,52px);">SKILLS · AGENTS · WORKTREES<br><span class="accent">MEMORY · CONTEXT</span></div>
+
+    <div class="concepts-grid">
+      <!-- Skills -->
+      <div class="concept-card anim">
+        <div class="concept-bg-num">01</div>
+        <div class="concept-icon">⚙</div>
+        <div class="concept-title">SKILLS</div>
+        <div class="concept-desc">Reusable instruction sets you give the agent. Markdown files that tell it how to produce a specific output — a PPTX, a component, a test suite. The agent reads the skill before starting.</div>
+        <div class="concept-detail">
+          <div class="concept-pill">SKILL.md</div>
+          <div class="concept-pill">PPTX SKILL</div>
+          <div class="concept-pill">PDF SKILL</div>
+          <div class="concept-pill">DOCX SKILL</div>
+        </div>
+      </div>
+
+      <!-- Sub Agents -->
+      <div class="concept-card anim">
+        <div class="concept-bg-num">02</div>
+        <div class="concept-icon">◈</div>
+        <div class="concept-title">SUB AGENTS<br><span style="font-size:.7em;color:var(--dim)">& TEAMS</span></div>
+        <div class="concept-desc">One orchestrator spins up specialist sub-agents. Each handles a domain: one writes tests, one builds UI, one handles migrations. Teams of agents finishing work in parallel.</div>
+        <div class="subagent-visual">
+          <div class="agent-node main">ORK</div>
+          <div class="agent-conn">→</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="agent-node sub" style="font-size:8px;">UI</div>
+            <div class="agent-node sub" style="font-size:8px;">API</div>
+            <div class="agent-node sub" style="font-size:8px;">DB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory -->
+      <div class="concept-card anim">
+        <div class="concept-bg-num">03</div>
+        <div class="concept-icon">◉</div>
+        <div class="concept-title">MEMORY</div>
+        <div class="concept-desc">How agents persist knowledge across sessions. CLAUDE.md is the simplest form — a project-level memory file the agent reads on every invocation.</div>
+        <div class="concept-detail">
+          <div class="concept-pill">CLAUDE.md</div>
+          <div class="concept-pill">PROJECT MEMORY</div>
+          <div class="concept-pill">VECTOR STORES</div>
+        </div>
+        <div class="memory-bar">
+          <div class="mem-seg" style="flex:3;background:var(--orange);"></div>
+          <div class="mem-seg" style="flex:2;background:#4A9EFF;"></div>
+          <div class="mem-seg" style="flex:5;background:var(--surface2);border:1px solid var(--border);"></div>
+        </div>
+        <div style="display:flex;gap:16px;font-size:9px;color:var(--dim);letter-spacing:.1em;margin-top:4px;">
+          <span style="color:var(--orange);">▬ PROJECT</span>
+          <span style="color:#4A9EFF;">▬ SESSION</span>
+          <span style="color:var(--muted);">▬ AVAILABLE</span>
+        </div>
+      </div>
+
+      <!-- Context Windows -->
+      <div class="concept-card anim">
+        <div class="concept-bg-num">04</div>
+        <div class="concept-icon">▦</div>
+        <div class="concept-title">CONTEXT<br><span style="font-size:.7em;color:var(--dim)">WINDOWS</span></div>
+        <div class="concept-desc">The agent's working memory per session. How much code, conversation, and tooling it can hold at once. Managing context is the core skill of agentic development.</div>
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--dim);letter-spacing:.1em;margin-bottom:6px;">
+            <span>CLAUDE SONNET 4.5</span><span style="color:var(--orange);">200K tokens</span>
+          </div>
+          <div class="ctx-bar">
+            <div class="ctx-used" style="width:35%;"></div>
+            <div class="ctx-free"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--dim);letter-spacing:.1em;margin-bottom:6px;margin-top:14px;">
+            <span>CLAUDE OPUS 4.6</span><span style="color:var(--orange);">200K tokens</span>
+          </div>
+          <div class="ctx-bar">
+            <div class="ctx-used" style="width:60%;"></div>
+            <div class="ctx-free"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Work Trees -->
+      <div class="concept-card anim">
+        <div class="concept-bg-num">05</div>
+        <div class="concept-icon" style="color:var(--green);">⎇</div>
+        <div class="concept-title">WORK<br><span style="color:var(--green);">TREES</span></div>
+        <div class="concept-desc">Git worktrees let multiple agents work on the same repo simultaneously — each in its own branch and directory. No checkout conflicts. No waiting. Parallel execution on real code.</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:8px;height:8px;background:var(--orange);flex-shrink:0;"></div>
+            <div style="font-size:9px;color:var(--dim);letter-spacing:.08em;">main <span style="color:var(--muted);">── feature/wallet-ui</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding-left:16px;">
+            <div style="width:1px;height:16px;background:var(--border2);margin-right:7px;"></div>
+            <div style="width:6px;height:6px;border:1px solid var(--green);flex-shrink:0;"></div>
+            <div style="font-size:9px;color:var(--green);letter-spacing:.08em;">agent-1: /wallet-ui</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding-left:16px;">
+            <div style="width:1px;height:16px;background:var(--border2);margin-right:7px;"></div>
+            <div style="width:6px;height:6px;border:1px solid var(--blue);flex-shrink:0;"></div>
+            <div style="font-size:9px;color:var(--blue);letter-spacing:.08em;">agent-2: /api-layer</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding-left:16px;">
+            <div style="width:1px;height:16px;background:var(--border2);margin-right:7px;"></div>
+            <div style="width:6px;height:6px;border:1px solid var(--purple);flex-shrink:0;"></div>
+            <div style="font-size:9px;color:var(--purple);letter-spacing:.08em;">agent-3: /tests</div>
+          </div>
+        </div>
+        <div class="concept-pill" style="margin-top:8px;border-color:#22C55E33;color:var(--green);">git worktree add</div>
+      </div>
+
+    </div>
+  </div>
+  ═══════════════════════════════════════ -->
+  <div class="slide" id="s5">
+    <div class="s5-bg-grid"></div>
+    <div class="s5-orange-glow"></div>
+    <div class="s5-content">
+      <div class="s5-eyebrow anim">LIVE DEMO · CLAUDE CODE</div>
+      <div class="s5-title anim">LET'S</div>
+      <div class="s5-sub-title anim">BUILD.</div>
+      <div class="s5-box-lockup anim">
+        <div class="s5-box-mark">◻</div>
+        <div>
+          <div class="s5-box-name">BOX</div>
+          <div class="s5-box-sub">CONVERSATIONAL APTOS WALLET<br>BUILT ON GLOVE · BY DTERMINAL</div>
+        </div>
+      </div>
+      <div class="s5-tools-row anim">
+        <div class="s5-tool-chip highlight">CLAUDE CODE</div>
+        <div class="s5-tool-chip">→</div>
+        <div class="s5-tool-chip">GLOVE</div>
+        <div class="s5-tool-chip">+</div>
+        <div class="s5-tool-chip">STATION</div>
+        <div class="s5-tool-chip">+</div>
+        <div class="s5-tool-chip">APTOS SDK</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV BAR -->
+  <div class="nav-bar">
+    <div class="nav-info" id="navInfo">01 / 05 — INTRODUCTION</div>
+    <div class="nav-slides" id="navDots"></div>
+    <div class="nav-keys">← → NAVIGATE · F FULLSCREEN</div>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const dots = document.getElementById('navDots');
+const navInfo = document.getElementById('navInfo');
+const progressLine = document.getElementById('progressLine');
+
+const TITLES = [
+  'INTRODUCTION',
+  'THE SHIFT TO AGENTIC CODING',
+  'HOW TO GET STARTED',
+  'SKILLS · AGENTS · MEMORY · CONTEXT',
+  "LET'S BUILD — BOX"
+];
+
+let current = 0;
+let animating = false;
+
+// Build dots
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dots.appendChild(d);
+});
+
+function updateNav() {
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === current);
+  });
+  navInfo.textContent = String(current + 1).padStart(2, '0') + ' / 05 — ' + TITLES[current];
+  const pct = ((current) / (slides.length - 1)) * 100;
+  progressLine.style.width = pct + '%';
+}
+
+function goTo(idx) {
+  if (animating || idx === current || idx < 0 || idx >= slides.length) return;
+  animating = true;
+
+  const prev = slides[current];
+  const next = slides[idx];
+
+  prev.classList.remove('active');
+  prev.classList.add('exit');
+  next.style.transform = idx > current ? 'translateX(40px)' : 'translateX(-40px)';
+  next.style.opacity = '0';
+
+  requestAnimationFrame(() => {
+    next.classList.add('active');
+    setTimeout(() => {
+      prev.classList.remove('exit');
+      next.style.transform = '';
+      next.style.opacity = '';
+      animating = false;
+    }, 380);
+  });
+
+  current = idx;
+  updateNav();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault(); goTo(current + 1);
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault(); goTo(current - 1);
+  }
+  if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  if (e.key >= '1' && e.key <= '5') goTo(parseInt(e.key) - 1);
+});
+
+// Touch/swipe
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+}, {passive:true});
+
+updateNav();
+</script>
+</body>
+</html>

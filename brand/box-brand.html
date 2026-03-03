@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Box — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #080808;
+    --surface:   #101010;
+    --surface2:  #161616;
+    --border:    #1C1C1C;
+    --border2:   #282828;
+    --text:      #E4E4E4;
+    --dim:       #666666;
+    --muted:     #333333;
+
+    --orange:    #FF6B2B;
+    --orange-dim: #FF6B2B22;
+    --orange-mid: #FF6B2B66;
+    --green:     #22C55E;
+    --blue:      #4A9EFF;
+    --purple:    #A855F7;
+
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Bebas Neue', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 52px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-mark {
+    width: 26px; height: 26px;
+    border: 1px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--orange);
+  }
+  .nav-wordmark { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; }
+  .nav-tag { font-size: 9px; color: var(--dim); letter-spacing: 0.18em; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    text-decoration: none; color: var(--dim);
+    font-size: 10px; letter-spacing: 0.12em;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* ── LAYOUT ── */
+  .page { padding-top: 52px; }
+
+  section {
+    border-bottom: 1px solid var(--border);
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec-label {
+    font-size: 9px; color: var(--dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--orange);
+  }
+  .sec-title {
+    font-family: var(--display);
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    margin-bottom: 40px;
+    color: var(--text);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    padding: 120px 40px 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-left {}
+  .hero-eyebrow {
+    font-size: 9px; color: var(--orange);
+    letter-spacing: 0.25em; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    display: inline-block;
+    flex: 1; max-width: 60px; height: 1px;
+    background: var(--orange-mid);
+  }
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(80px, 10vw, 140px);
+    line-height: 0.85;
+    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+  }
+  .hero-sub {
+    color: var(--dim); font-size: 12px; line-height: 1.8;
+    max-width: 380px;
+  }
+  .hero-meta {
+    margin-top: 40px;
+    display: flex; gap: 20px;
+  }
+  .meta-chip {
+    padding: 5px 12px;
+    border: 1px solid var(--border2);
+    font-size: 9px; color: var(--muted);
+    letter-spacing: 0.12em;
+  }
+  .hero-right {
+    display: flex; justify-content: flex-end;
+  }
+  .logo-demo {
+    width: 260px; height: 260px;
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    background: var(--surface);
+  }
+  .logo-demo-inner {
+    width: 120px; height: 120px;
+    border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .logo-demo-letter {
+    font-family: var(--display);
+    font-size: 72px; color: var(--orange);
+    line-height: 1;
+  }
+  .logo-demo-corner {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--orange);
+  }
+  .logo-demo-corner.tl { top: -4px; left: -4px; }
+  .logo-demo-corner.tr { top: -4px; right: -4px; }
+  .logo-demo-corner.bl { bottom: -4px; left: -4px; }
+  .logo-demo-corner.br { bottom: -4px; right: -4px; }
+  .logo-demo-label {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    font-size: 9px; color: var(--dim); letter-spacing: 0.12em;
+  }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+
+  /* ── LOGO VARIANTS ── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 40px;
+  }
+  .logo-cell {
+    padding: 40px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 20px;
+    min-height: 180px;
+  }
+  .logo-cell.dark { background: var(--surface); }
+  .logo-cell.light { background: #F0EDE8; }
+  .logo-cell.orange { background: var(--orange); }
+  .logo-variant {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lv-mark {
+    width: 32px; height: 32px;
+    border: 1.5px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .lv-word { font-size: 22px; font-weight: 700; letter-spacing: 0.1em; }
+  .logo-cell-label { font-size: 9px; letter-spacing: 0.15em; opacity: 0.4; }
+
+  /* ── CLEARSPACE ── */
+  .clearspace-demo {
+    background: var(--surface);
+    padding: 60px;
+    display: inline-flex;
+    position: relative;
+    margin: 0 auto;
+  }
+  .cs-box {
+    border: 1px dashed var(--orange-mid);
+    padding: 30px;
+    position: relative;
+  }
+  .cs-inner {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cs-mark {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--orange);
+  }
+  .cs-word { font-size: 22px; font-weight: 700; letter-spacing: 0.1em; color: var(--text); }
+  .cs-arrow {
+    position: absolute;
+    font-size: 10px; color: var(--orange);
+    letter-spacing: 0.08em;
+  }
+  .cs-arrow.top { top: 4px; left: 50%; transform: translateX(-50%); }
+  .cs-arrow.bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
+  .cs-arrow.left { left: 4px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; }
+  .cs-arrow.right { right: 4px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; }
+
+  /* ── COLOR ── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    margin-bottom: 40px;
+  }
+  .color-swatch {
+    min-height: 140px;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .swatch-name { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .swatch-hex { font-size: 10px; opacity: 0.6; letter-spacing: 0.06em; }
+  .swatch-role { font-size: 9px; opacity: 0.45; letter-spacing: 0.1em; margin-top: 4px; }
+  .color-primary { background: #FF6B2B; color: #000; }
+  .color-bg { background: #080808; color: #666; border: 1px solid #1C1C1C; }
+  .color-surface { background: #101010; color: #666; }
+  .color-text { background: #E4E4E4; color: #080808; }
+  .color-dim { background: #444444; color: #E4E4E4; }
+
+  .color-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .color-green { background: #22C55E; color: #000; }
+  .color-blue { background: #4A9EFF; color: #000; }
+  .color-purple { background: #A855F7; color: #000; }
+
+  /* ── TYPOGRAPHY ── */
+  .type-specimen {
+    margin-bottom: 2px;
+    padding: 32px 36px;
+    background: var(--surface);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .type-sample {}
+  .type-meta { text-align: right; flex-shrink: 0; }
+  .type-meta-name { font-size: 10px; color: var(--dim); letter-spacing: 0.1em; }
+  .type-meta-spec { font-size: 9px; color: var(--muted); letter-spacing: 0.08em; margin-top: 4px; }
+
+  .ts-display { font-family: var(--display); font-size: 72px; line-height: 0.9; letter-spacing: 0.04em; }
+  .ts-h1 { font-family: var(--display); font-size: 48px; line-height: 1; letter-spacing: 0.04em; }
+  .ts-h2 { font-family: var(--display); font-size: 32px; letter-spacing: 0.04em; }
+  .ts-label { font-size: 10px; letter-spacing: 0.2em; color: var(--dim); }
+  .ts-body { font-size: 13px; line-height: 1.7; max-width: 420px; }
+  .ts-mono { font-size: 12px; color: var(--orange); }
+  .ts-micro { font-size: 9px; letter-spacing: 0.15em; color: var(--dim); }
+
+  /* ── ICONOGRAPHY / SYMBOLS ── */
+  .symbol-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+  }
+  .symbol-cell {
+    background: var(--surface);
+    padding: 28px 20px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+  }
+  .symbol-icon { font-size: 24px; }
+  .symbol-name { font-size: 9px; color: var(--dim); letter-spacing: 0.12em; }
+  .symbol-use { font-size: 8px; color: var(--muted); letter-spacing: 0.1em; }
+  .sym-orange { color: var(--orange); }
+  .sym-blue { color: var(--blue); }
+  .sym-green { color: var(--green); }
+  .sym-purple { color: var(--purple); }
+  .sym-dim { color: var(--dim); }
+
+  /* ── VOICE & TONE ── */
+  .voice-pair {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-bottom: 2px;
+  }
+  .voice-card {
+    padding: 28px 32px;
+    background: var(--surface);
+  }
+  .voice-card.bad { background: #110A0A; border-left: 2px solid #FF3333; }
+  .voice-card.good { background: #0A1110; border-left: 2px solid var(--green); }
+  .voice-verdict {
+    font-size: 9px; letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  .voice-verdict.bad { color: #FF3333; }
+  .voice-verdict.good { color: var(--green); }
+  .voice-quote { font-size: 14px; line-height: 1.6; }
+  .voice-quote.bad { color: #886666; }
+  .voice-quote.good { color: var(--text); }
+  .voice-explain { font-size: 11px; color: var(--dim); margin-top: 12px; line-height: 1.6; }
+
+  /* ── UI PATTERNS ── */
+  .pattern-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .pattern-cell {
+    background: var(--surface);
+    padding: 32px;
+  }
+  .pattern-label {
+    font-size: 9px; color: var(--dim); letter-spacing: 0.15em; margin-bottom: 20px;
+  }
+
+  /* Tool card demo */
+  .tool-card {
+    border: 1px solid;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .tool-icon { font-size: 16px; }
+  .tool-name { font-size: 12px; letter-spacing: 0.05em; }
+  .tool-result { font-size: 10px; color: var(--dim); margin-top: 3px; }
+  .tool-dot { width: 6px; height: 6px; border-radius: 50%; margin-left: auto; flex-shrink: 0; }
+
+  /* Button demo */
+  .btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn-demo {
+    padding: 7px 18px;
+    border: 1px solid;
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.1em; font-weight: 700;
+    cursor: default;
+  }
+  .btn-primary { background: var(--orange); border-color: var(--orange); color: #000; }
+  .btn-ghost { background: transparent; border-color: var(--border2); color: var(--dim); }
+  .btn-outline { background: transparent; border-color: var(--orange); color: var(--orange); }
+  .btn-disabled { background: transparent; border-color: var(--border); color: var(--muted); }
+
+  /* Input demo */
+  .input-demo {
+    border: 1px solid var(--border2);
+    background: var(--surface2);
+    padding: 12px 16px;
+    display: flex; gap: 12px; align-items: center;
+    margin-bottom: 8px;
+  }
+  .input-text { flex: 1; color: var(--dim); font-size: 13px; font-family: var(--mono); }
+  .input-run {
+    padding: 5px 14px;
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-size: 10px; letter-spacing: 0.1em; font-weight: 700;
+  }
+
+  /* Badge demo */
+  .badge-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  .badge {
+    padding: 3px 8px; border: 1px solid;
+    font-size: 9px; letter-spacing: 0.1em;
+  }
+  .badge-live { border-color: #22C55E44; color: var(--green); }
+  .badge-glove { border-color: var(--border2); color: var(--dim); }
+  .badge-processing {
+    border-color: var(--orange-mid); color: var(--orange);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .badge-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+    animation: pulse 1s infinite;
+  }
+
+  /* Wallet panel demo */
+  .wallet-mini {
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    padding: 20px;
+  }
+  .wallet-mini-bal { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+  .wallet-mini-usd { font-size: 12px; color: var(--dim); margin-bottom: 16px; }
+  .wallet-mini-addr {
+    font-size: 10px; color: var(--dim);
+    padding: 8px 10px; background: var(--bg);
+    border: 1px solid var(--border);
+    word-break: break-all; line-height: 1.6;
+  }
+
+  /* ── DO / DON'T ── */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 24px; }
+  .dont-card { background: #110A0A; padding: 24px; border-top: 2px solid #FF333366; }
+  .do-card { background: #0A1110; padding: 24px; border-top: 2px solid #22C55E66; }
+  .dd-label { font-size: 9px; letter-spacing: 0.18em; margin-bottom: 14px; }
+  .dd-label.dont { color: #FF3333; }
+  .dd-label.do { color: var(--green); }
+  .dd-content { font-size: 12px; line-height: 1.7; }
+  .dd-content.dont { color: #886666; }
+  .dd-content.do { color: var(--dim); }
+
+  /* ── SPACING ── */
+  .spacing-grid { display: flex; gap: 2px; align-items: flex-end; }
+  .spacing-item { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; }
+  .spacing-bar { width: 100%; background: var(--orange-dim); border-top: 1px solid var(--orange-mid); }
+  .spacing-val { font-size: 10px; color: var(--orange); letter-spacing: 0.08em; }
+  .spacing-name { font-size: 9px; color: var(--dim); letter-spacing: 0.12em; }
+
+  /* ── MOTION ── */
+  .motion-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .motion-cell {
+    background: var(--surface);
+    padding: 28px;
+    text-align: center;
+  }
+  .motion-label { font-size: 10px; color: var(--dim); letter-spacing: 0.12em; margin-bottom: 12px; }
+  .motion-val { font-size: 18px; font-weight: 700; color: var(--orange); }
+  .motion-sub { font-size: 9px; color: var(--muted); margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    max-width: 1100px; margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-mark { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .footer-mark-sq {
+    width: 22px; height: 22px;
+    border: 1px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--orange);
+  }
+  .footer-wordmark { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; }
+  .footer-sub { font-size: 9px; color: var(--dim); letter-spacing: 0.15em; }
+  .footer-right { text-align: right; }
+  .footer-rev { font-size: 9px; color: var(--muted); letter-spacing: 0.12em; margin-bottom: 4px; }
+  .footer-dterminal { font-size: 10px; color: var(--dim); letter-spacing: 0.1em; }
+
+  /* ── UTILITIES ── */
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.2; } }
+
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 40px 0;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid var(--border2);
+    font-size: 9px; color: var(--dim);
+    letter-spacing: 0.12em;
+    margin-right: 6px; margin-bottom: 6px;
+  }
+
+  .note {
+    padding: 16px 20px;
+    border-left: 2px solid var(--orange-mid);
+    background: var(--orange-dim);
+    font-size: 11px; color: var(--dim);
+    line-height: 1.7; margin: 24px 0;
+  }
+
+  a { text-decoration: none; }
+
+  @media (max-width: 768px) {
+    #hero, .two-col, .three-col, .four-col,
+    .logo-grid, .color-grid, .color-secondary-grid,
+    .symbol-grid, .pattern-grid, .do-dont,
+    .voice-pair { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .symbol-grid { grid-template-columns: repeat(3, 1fr); }
+    nav { padding: 0 20px; }
+    section, #hero { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">◻</div>
+    <div>
+      <div class="nav-wordmark">BOX</div>
+      <div class="nav-tag">BRAND GUIDELINES</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#identity">IDENTITY</a>
+    <a href="#color">COLOR</a>
+    <a href="#type">TYPE</a>
+    <a href="#voice">VOICE</a>
+    <a href="#ui">UI</a>
+    <a href="#motion">MOTION</a>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">DTERMINAL / BOX / v1.0</div>
+    <div class="hero-title">BOX</div>
+    <div class="hero-sub">
+      Brand guidelines for Box — the conversational Aptos wallet built on the Glove agentic runtime. These guidelines govern how Box presents itself across all surfaces, contexts, and communications.
+    </div>
+    <div class="hero-meta">
+      <div class="meta-chip">APTOS WALLET</div>
+      <div class="meta-chip">GLOVE RUNTIME</div>
+      <div class="meta-chip">DTERMINAL</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="logo-demo">
+      <div class="logo-demo-inner">
+        <div class="logo-demo-corner tl"></div>
+        <div class="logo-demo-corner tr"></div>
+        <div class="logo-demo-corner bl"></div>
+        <div class="logo-demo-corner br"></div>
+        <span class="logo-demo-letter">B</span>
+      </div>
+      <div class="logo-demo-label">PRIMARY MARK</div>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY -->
+<section id="identity">
+  <div class="sec-label">01 — IDENTITY</div>
+  <div class="sec-title">LOGO &<br>MARK</div>
+
+  <div class="logo-grid">
+    <div class="logo-cell dark">
+      <div class="logo-variant" style="color: var(--orange);">
+        <div class="lv-mark">◻</div>
+        <div class="lv-word">BOX</div>
+      </div>
+      <div class="logo-cell-label" style="color:#555;">PRIMARY · DARK BG</div>
+    </div>
+    <div class="logo-cell light">
+      <div class="logo-variant" style="color: #FF6B2B;">
+        <div class="lv-mark" style="border-color: #FF6B2B;">◻</div>
+        <div class="lv-word" style="color:#080808;">BOX</div>
+      </div>
+      <div class="logo-cell-label" style="color:#aaa;">PRIMARY · LIGHT BG</div>
+    </div>
+    <div class="logo-cell orange">
+      <div class="logo-variant" style="color: #000;">
+        <div class="lv-mark" style="border-color: #000;">◻</div>
+        <div class="lv-word">BOX</div>
+      </div>
+      <div class="logo-cell-label" style="color:#00000066;">REVERSED · BRAND BG</div>
+    </div>
+
+    <div class="logo-cell dark" style="flex-direction: row; justify-content: center;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px; color: var(--orange);">
+        <div style="width:40px;height:40px;border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:26px;">B</div>
+        <div style="font-size:9px;color:var(--dim);letter-spacing:0.15em;">ICON ONLY</div>
+      </div>
+    </div>
+    <div class="logo-cell dark" style="flex-direction: row; justify-content: center;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div style="font-family:var(--display);font-size:36px;color:var(--text);letter-spacing:0.1em;line-height:1;">BOX</div>
+        <div style="font-size:9px;color:var(--dim);letter-spacing:0.15em;">WORDMARK ONLY</div>
+      </div>
+    </div>
+    <div class="logo-cell dark" style="gap:6px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--orange);">
+        <div style="width:36px;height:36px;border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;">B</div>
+        <div style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.15em;color:var(--text);">BOX</div>
+        <div style="font-size:8px;letter-spacing:0.2em;color:var(--dim);">BY DTERMINAL</div>
+      </div>
+      <div style="font-size:9px;color:var(--dim);letter-spacing:0.15em;">STACKED LOCKUP</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">CLEARSPACE</div>
+  <div style="display:flex;justify-content:center;margin-bottom:40px;">
+    <div class="clearspace-demo">
+      <div class="cs-box">
+        <span class="cs-arrow top">— X —</span>
+        <span class="cs-arrow bottom">— X —</span>
+        <span class="cs-arrow left">X</span>
+        <span class="cs-arrow right">X</span>
+        <div class="cs-inner">
+          <div class="cs-mark">◻</div>
+          <div class="cs-word">BOX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">Minimum clearspace equals the height of the mark square on all sides. Never crowd the logo with competing visual elements. The box breathes.</div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">INCORRECT USAGE</div>
+  <div class="do-dont">
+    <div class="dont-card">
+      <div class="dd-label dont">✕ DON'T — ROTATE OR DISTORT</div>
+      <div class="dd-content dont" style="transform:rotate(-8deg);display:inline-block;">
+        <div style="display:flex;align-items:center;gap:8px;color:#663333;">
+          <div style="width:28px;height:28px;border:1.5px solid #663333;display:flex;align-items:center;justify-content:center;font-size:14px;">◻</div>
+          <div style="font-size:18px;font-weight:700;letter-spacing:0.1em;">BOX</div>
+        </div>
+      </div>
+    </div>
+    <div class="dont-card">
+      <div class="dd-label dont">✕ DON'T — USE OFF-BRAND COLORS</div>
+      <div class="dd-content dont">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:28px;height:28px;border:1.5px solid #8855FF;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8855FF;">◻</div>
+          <div style="font-size:18px;font-weight:700;letter-spacing:0.1em;color:#8855FF;">BOX</div>
+        </div>
+      </div>
+    </div>
+    <div class="dont-card">
+      <div class="dd-label dont">✕ DON'T — ADD DROP SHADOWS</div>
+      <div class="dd-content dont">
+        <div style="display:flex;align-items:center;gap:8px;filter:drop-shadow(0 4px 12px rgba(255,107,43,0.8));">
+          <div style="width:28px;height:28px;border:1.5px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--orange);">◻</div>
+          <div style="font-size:18px;font-weight:700;letter-spacing:0.1em;color:var(--orange);">BOX</div>
+        </div>
+      </div>
+    </div>
+    <div class="dont-card">
+      <div class="dd-label dont">✕ DON'T — ROUND THE CORNERS</div>
+      <div class="dd-content dont">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:28px;height:28px;border:1.5px solid var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--orange);">◻</div>
+          <div style="font-size:18px;font-weight:700;letter-spacing:0.1em;color:#886655;">BOX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR -->
+<section id="color">
+  <div class="sec-label">02 — COLOR</div>
+  <div class="sec-title">COLOR<br>SYSTEM</div>
+
+  <div class="color-grid">
+    <div class="color-swatch color-primary">
+      <div class="swatch-name">BOX ORANGE</div>
+      <div class="swatch-hex">#FF6B2B</div>
+      <div class="swatch-role">PRIMARY ACCENT</div>
+    </div>
+    <div class="color-swatch color-bg">
+      <div class="swatch-name">VOID</div>
+      <div class="swatch-hex">#080808</div>
+      <div class="swatch-role">BACKGROUND</div>
+    </div>
+    <div class="color-swatch color-surface">
+      <div class="swatch-name">PANEL</div>
+      <div class="swatch-hex">#101010</div>
+      <div class="swatch-role">SURFACE</div>
+    </div>
+    <div class="color-swatch color-text">
+      <div class="swatch-name">SALT</div>
+      <div class="swatch-hex">#E4E4E4</div>
+      <div class="swatch-role">PRIMARY TEXT</div>
+    </div>
+    <div class="color-swatch color-dim">
+      <div class="swatch-name">ASH</div>
+      <div class="swatch-hex">#444444</div>
+      <div class="swatch-role">SECONDARY TEXT</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">TOOL STATE COLORS</div>
+  <div class="color-secondary-grid">
+    <div class="color-swatch color-blue" style="min-height:100px;">
+      <div class="swatch-name">QUERY BLUE</div>
+      <div class="swatch-hex">#4A9EFF</div>
+      <div class="swatch-role">CHECK / FETCH TOOLS</div>
+    </div>
+    <div class="color-swatch color-green" style="min-height:100px;">
+      <div class="swatch-name">CONFIRM GREEN</div>
+      <div class="swatch-hex">#22C55E</div>
+      <div class="swatch-role">SUCCESS / RECEIVED</div>
+    </div>
+    <div class="color-swatch color-purple" style="min-height:100px;">
+      <div class="swatch-name">IDENTITY VIOLET</div>
+      <div class="swatch-hex">#A855F7</div>
+      <div class="swatch-role">ADDRESS / IDENTITY</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:32px;">
+    Box Orange is the only warm color in the system. Never use other oranges, reds, or yellows as accents. Tool state colors exist only as functional indicators — never as decoration.
+  </div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">COLOR USAGE RATIOS</div>
+  <div style="display:flex;gap:2px;margin-bottom:8px;height:48px;">
+    <div style="flex:6;background:#080808;border:1px solid #1C1C1C;display:flex;align-items:center;justify-content:center;font-size:9px;color:#333;letter-spacing:0.1em;">60% VOID</div>
+    <div style="flex:3;background:#101010;display:flex;align-items:center;justify-content:center;font-size:9px;color:#444;letter-spacing:0.1em;">30% PANEL</div>
+    <div style="flex:1;background:#FF6B2B;display:flex;align-items:center;justify-content:center;font-size:9px;color:#000;letter-spacing:0.1em;">10%</div>
+  </div>
+  <div style="font-size:10px;color:var(--dim);letter-spacing:0.08em;">Dark surfaces dominate. Orange is the signal, not the noise.</div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section id="type">
+  <div class="sec-label">03 — TYPOGRAPHY</div>
+  <div class="sec-title">TYPE<br>SYSTEM</div>
+
+  <div class="type-specimen">
+    <div class="ts-display">BOX</div>
+    <div class="type-meta">
+      <div class="type-meta-name">BEBAS NEUE</div>
+      <div class="type-meta-spec">DISPLAY / HERO</div>
+      <div class="type-meta-spec">72–140px</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="ts-h1">APTOS WALLET</div>
+    <div class="type-meta">
+      <div class="type-meta-name">BEBAS NEUE</div>
+      <div class="type-meta-spec">SECTION TITLE</div>
+      <div class="type-meta-spec">40–64px</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="ts-label">BALANCE · CONFIRMED · LIVE</div>
+    <div class="type-meta">
+      <div class="type-meta-name">JETBRAINS MONO</div>
+      <div class="type-meta-spec">LABEL / CAPS</div>
+      <div class="type-meta-spec">9–11px · tracking 0.15em</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="ts-body">Box is a conversational wallet. It doesn't ask you to fill out forms. You tell it what you need. It handles the rest. That's what Glove makes possible.</div>
+    <div class="type-meta">
+      <div class="type-meta-name">JETBRAINS MONO</div>
+      <div class="type-meta-spec">BODY</div>
+      <div class="type-meta-spec">13px · line-height 1.7</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="ts-mono">send_apt(10, "0x3f8a...c91d")</div>
+    <div class="type-meta">
+      <div class="type-meta-name">JETBRAINS MONO</div>
+      <div class="type-meta-spec">CODE / TOOL NAME</div>
+      <div class="type-meta-spec">12px · orange</div>
+    </div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="ts-micro">GLOVE RUNTIME · APTOS MAINNET · TX CONFIRMED</div>
+    <div class="type-meta">
+      <div class="type-meta-name">JETBRAINS MONO</div>
+      <div class="type-meta-spec">MICRO LABEL</div>
+      <div class="type-meta-spec">9px · tracking 0.2em · dim</div>
+    </div>
+  </div>
+
+  <div class="note">All type in Box is set in one of two faces: Bebas Neue for display and structural headers, JetBrains Mono for everything else. The pairing is deliberate — Bebas Neue brings weight and personality; JetBrains Mono signals precision, infrastructure, and code.</div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">TYPE RULES</div>
+  <div class="do-dont">
+    <div class="do-card">
+      <div class="dd-label do">✓ DO</div>
+      <div class="dd-content do">Labels in ALL CAPS with wide tracking (0.12–0.2em). Numbers and amounts in regular weight. Addresses in dim color, never full white.</div>
+    </div>
+    <div class="dont-card">
+      <div class="dd-label dont">✕ DON'T</div>
+      <div class="dd-content dont">Mix in system fonts, Inter, or Roboto. Use italic styles. Set body copy in Bebas Neue. Left-align labels without tracking.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE & TONE -->
+<section id="voice">
+  <div class="sec-label">04 — VOICE & TONE</div>
+  <div class="sec-title">VOICE<br>& TONE</div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:40px;">
+    <div style="background:var(--surface);padding:24px;">
+      <div style="font-size:11px;color:var(--orange);letter-spacing:0.08em;font-weight:700;margin-bottom:10px;">DIRECT</div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.7;">No preamble. No filler. Say the thing. The tool ran. Here's what happened.</div>
+    </div>
+    <div style="background:var(--surface);padding:24px;">
+      <div style="font-size:11px;color:var(--orange);letter-spacing:0.08em;font-weight:700;margin-bottom:10px;">PRECISE</div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.7;">Amounts are exact. Addresses truncated correctly. Status is never ambiguous.</div>
+    </div>
+    <div style="background:var(--surface);padding:24px;">
+      <div style="font-size:11px;color:var(--orange);letter-spacing:0.08em;font-weight:700;margin-bottom:10px;">CALM</div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.7;">Never urgent. Never alarming. Even errors are reported matter-of-factly.</div>
+    </div>
+    <div style="background:var(--surface);padding:24px;">
+      <div style="font-size:11px;color:var(--orange);letter-spacing:0.08em;font-weight:700;margin-bottom:10px;">MINIMAL</div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.7;">Words cost something. Box spends them carefully.</div>
+    </div>
+  </div>
+
+  <div class="voice-pair">
+    <div class="voice-card bad">
+      <div class="voice-verdict bad">✕ TOO MUCH</div>
+      <div class="voice-quote bad">"Great news! I've successfully initiated a transfer of 10 APT to the wallet address you specified. The transaction has been submitted to the Aptos blockchain and should be confirmed shortly. You're all set!"</div>
+    </div>
+    <div class="voice-card good">
+      <div class="voice-verdict good">✓ BOX</div>
+      <div class="voice-quote good">"Sending 10 APT to 0x9d2f...a33c."</div>
+      <div class="voice-explain">Then the tool card surfaces the tx hash. The UI carries the rest.</div>
+    </div>
+  </div>
+
+  <div class="voice-pair">
+    <div class="voice-card bad">
+      <div class="voice-verdict bad">✕ TOO VAGUE</div>
+      <div class="voice-quote bad">"Your wallet has some APT in it. Want me to check the exact amount?"</div>
+    </div>
+    <div class="voice-card good">
+      <div class="voice-verdict good">✓ BOX</div>
+      <div class="voice-quote good">"Fetching your balance."</div>
+      <div class="voice-explain">Tool runs. Panel updates. Done.</div>
+    </div>
+  </div>
+
+  <div class="voice-pair">
+    <div class="voice-card bad">
+      <div class="voice-verdict bad">✕ APOLOGETIC</div>
+      <div class="voice-quote bad">"I'm so sorry, it seems like there may have been an issue with the transaction. I apologize for the inconvenience."</div>
+    </div>
+    <div class="voice-card good">
+      <div class="voice-verdict good">✓ BOX</div>
+      <div class="voice-quote good">"Transaction failed. Insufficient balance."</div>
+      <div class="voice-explain">State the fact. No emotion. The user decides what to do next.</div>
+    </div>
+  </div>
+
+  <div class="note">Box never thanks the user. It never says "of course," "certainly," or "absolutely." It doesn't perform helpfulness — it delivers it.</div>
+</section>
+
+<!-- UI PATTERNS -->
+<section id="ui">
+  <div class="sec-label">05 — UI PATTERNS</div>
+  <div class="sec-title">UI<br>SYSTEM</div>
+
+  <div class="pattern-grid">
+    <!-- Tool Cards -->
+    <div class="pattern-cell">
+      <div class="pattern-label">GLOVE TOOL CARDS</div>
+      <div class="tool-card" style="border-color:#4A9EFF33;background:#4A9EFF08;">
+        <span class="tool-icon sym-blue">◈</span>
+        <div>
+          <div class="tool-name" style="color:#4A9EFF;">check_balance</div>
+          <div class="tool-result">142.8 APT · $1,284.20</div>
+        </div>
+        <div class="tool-dot" style="background:#22C55E;"></div>
+      </div>
+      <div class="tool-card" style="border-color:var(--orange-mid);background:var(--orange-dim);">
+        <span class="tool-icon sym-orange">→</span>
+        <div>
+          <div class="tool-name" style="color:var(--orange);">send_apt</div>
+          <div class="tool-result">tx: 0xf3a2b1...</div>
+        </div>
+        <div class="tool-dot" style="background:#22C55E;"></div>
+      </div>
+      <div class="tool-card" style="border-color:#A855F733;background:#A855F708;">
+        <span class="tool-icon sym-purple">◉</span>
+        <div>
+          <div class="tool-name" style="color:#A855F7;">get_address</div>
+          <div class="tool-result" style="animation:pulse 1s infinite;color:var(--orange);">running...</div>
+        </div>
+        <div class="tool-dot" style="background:var(--orange);animation:pulse 1s infinite;box-shadow:0 0 8px var(--orange);"></div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="pattern-cell">
+      <div class="pattern-label">BUTTONS</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="btn-row">
+          <div class="btn-demo btn-primary">RUN</div>
+          <div style="font-size:10px;color:var(--dim);">Primary action</div>
+        </div>
+        <div class="btn-row">
+          <div class="btn-demo btn-outline">CONNECT</div>
+          <div style="font-size:10px;color:var(--dim);">Secondary</div>
+        </div>
+        <div class="btn-row">
+          <div class="btn-demo btn-ghost">check balance</div>
+          <div style="font-size:10px;color:var(--dim);">Quick action</div>
+        </div>
+        <div class="btn-row">
+          <div class="btn-demo btn-disabled">SEND</div>
+          <div style="font-size:10px;color:var(--dim);">Disabled</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="pattern-cell">
+      <div class="pattern-label">CHAT INPUT</div>
+      <div class="input-demo">
+        <div class="input-text">send 10 apt to 0x9d2f...</div>
+        <div class="input-run">RUN</div>
+      </div>
+      <div class="input-demo" style="border-color:var(--orange-mid);">
+        <div class="input-text" style="color:var(--orange);animation:pulse 1.2s infinite;">processing...</div>
+        <div class="input-run" style="color:var(--dim);border-color:var(--border);">RUN</div>
+      </div>
+      <div style="font-size:9px;color:var(--muted);margin-top:8px;letter-spacing:0.08em;">↵ to send · Glove handles the rest</div>
+    </div>
+
+    <!-- Wallet State -->
+    <div class="pattern-cell">
+      <div class="pattern-label">WALLET PANEL</div>
+      <div class="wallet-mini">
+        <div style="font-size:9px;color:var(--dim);letter-spacing:0.15em;margin-bottom:8px;">BALANCE</div>
+        <div class="wallet-mini-bal">142.8 <span style="font-size:14px;color:var(--orange);">APT</span></div>
+        <div class="wallet-mini-usd">$1,284.20 USD</div>
+        <div class="wallet-mini-addr">0x3f8a9b2c4d5e6f7a8b9c0d1e2f3...c91d</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge badge-live">LIVE</div>
+        <div class="badge badge-glove">GLOVE</div>
+        <div class="badge badge-processing"><span class="badge-dot"></span>PROCESSING</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">BORDER SYSTEM</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;">
+    <div style="background:var(--surface);padding:20px;">
+      <div style="height:60px;border:1px solid #1C1C1C;margin-bottom:12px;"></div>
+      <div style="font-size:9px;color:var(--dim);letter-spacing:0.12em;">1px #1C1C1C</div>
+      <div style="font-size:9px;color:var(--muted);">Default / resting</div>
+    </div>
+    <div style="background:var(--surface);padding:20px;">
+      <div style="height:60px;border:1px solid #282828;margin-bottom:12px;"></div>
+      <div style="font-size:9px;color:var(--dim);letter-spacing:0.12em;">1px #282828</div>
+      <div style="font-size:9px;color:var(--muted);">Elevated surface</div>
+    </div>
+    <div style="background:var(--surface);padding:20px;">
+      <div style="height:60px;border:1px solid var(--orange-mid);margin-bottom:12px;"></div>
+      <div style="font-size:9px;color:var(--dim);letter-spacing:0.12em;">1px orange@40%</div>
+      <div style="font-size:9px;color:var(--muted);">Active / focused</div>
+    </div>
+    <div style="background:var(--surface);padding:20px;">
+      <div style="height:60px;border:1px solid var(--orange);margin-bottom:12px;"></div>
+      <div style="font-size:9px;color:var(--dim);letter-spacing:0.12em;">1px #FF6B2B</div>
+      <div style="font-size:9px;color:var(--muted);">Primary CTA</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">SYMBOLS & ICONOGRAPHY</div>
+  <div class="symbol-grid">
+    <div class="symbol-cell">
+      <div class="symbol-icon sym-orange">◻</div>
+      <div class="symbol-name">MARK</div>
+      <div class="symbol-use">LOGO / BRAND</div>
+    </div>
+    <div class="symbol-cell">
+      <div class="symbol-icon sym-blue">◈</div>
+      <div class="symbol-name">QUERY</div>
+      <div class="symbol-use">FETCH / READ</div>
+    </div>
+    <div class="symbol-cell">
+      <div class="symbol-icon sym-orange">→</div>
+      <div class="symbol-name">SEND</div>
+      <div class="symbol-use">OUTBOUND TX</div>
+    </div>
+    <div class="symbol-cell">
+      <div class="symbol-icon sym-green">↓</div>
+      <div class="symbol-name">RECEIVE</div>
+      <div class="symbol-use">INBOUND TX</div>
+    </div>
+    <div class="symbol-cell">
+      <div class="symbol-icon sym-purple">◉</div>
+      <div class="symbol-name">IDENTITY</div>
+      <div class="symbol-use">ADDRESS / KEY</div>
+    </div>
+    <div class="symbol-cell">
+      <div class="symbol-icon sym-green">≡</div>
+      <div class="symbol-name">LOG</div>
+      <div class="symbol-use">TX HISTORY</div>
+    </div>
+  </div>
+
+  <div class="note">Box uses Unicode symbols, not icon libraries. This keeps the visual language monospace-native and renders consistently everywhere. Symbols are always set in their tool state color.</div>
+</section>
+
+<!-- SPACING -->
+<section>
+  <div class="sec-label">06 — SPACING</div>
+  <div class="sec-title">SPACE<br>& GRID</div>
+
+  <div style="margin-bottom:40px;">
+    <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">SPACING SCALE</div>
+    <div class="spacing-grid">
+      <div class="spacing-item">
+        <div class="spacing-bar" style="height:4px;"></div>
+        <div class="spacing-val">4</div>
+        <div class="spacing-name">XS</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-bar" style="height:8px;"></div>
+        <div class="spacing-val">8</div>
+        <div class="spacing-name">SM</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-bar" style="height:12px;"></div>
+        <div class="spacing-val">12</div>
+        <div class="spacing-name">BASE</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-bar" style="height:16px;"></div>
+        <div class="spacing-val">16</div>
+        <div class="spacing-name">MD</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-bar" style="height:24px;"></div>
+        <div class="spacing-val">24</div>
+        <div class="spacing-name">LG</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-bar" style="height:40px;"></div>
+        <div class="spacing-val">40</div>
+        <div class="spacing-name">XL</div>
+      </div>
+      <div class="spacing-item">
+        <div class="spacing-bar" style="height:80px;"></div>
+        <div class="spacing-val">80</div>
+        <div class="spacing-name">2XL</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">LAYOUT PRINCIPLE</div>
+  <div class="do-dont">
+    <div class="do-card">
+      <div class="dd-label do">✓ GENEROUS NEGATIVE SPACE</div>
+      <div class="dd-content do">Let content breathe. Panels are separated by 1px lines on dark surfaces, not padding or margin. The grid is tight but the canvas is not.</div>
+    </div>
+    <div class="dont-card">
+      <div class="dd-label dont">✕ CROWDED LAYOUTS</div>
+      <div class="dd-content dont">Never stack UI elements without breathing room. Never use less than 16px padding inside interactive containers. The box needs space to mean something.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTION -->
+<section id="motion">
+  <div class="sec-label">07 — MOTION</div>
+  <div class="sec-title">MOTION<br>LANGUAGE</div>
+
+  <div class="motion-grid">
+    <div class="motion-cell">
+      <div class="motion-label">MICRO INTERACTION</div>
+      <div class="motion-val">150ms</div>
+      <div class="motion-sub">ease-out · hover states, badge toggles</div>
+    </div>
+    <div class="motion-cell">
+      <div class="motion-label">TOOL CARD ENTRY</div>
+      <div class="motion-val">250ms</div>
+      <div class="motion-sub">ease-out · opacity + translateY(4px)</div>
+    </div>
+    <div class="motion-cell">
+      <div class="motion-label">STATUS DOT PULSE</div>
+      <div class="motion-val">1000ms</div>
+      <div class="motion-sub">infinite · opacity 1 → 0.2</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:32px;">
+    Box uses motion as status, not decoration. The only persistent animation is the tool status pulse — it tells you something is actively happening. Everything else transitions in once and holds.
+  </div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:24px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">MOTION PRINCIPLES</div>
+  <div class="do-dont">
+    <div class="do-card">
+      <div class="dd-label do">✓ FUNCTIONAL MOTION</div>
+      <div class="dd-content do">Tool card appears when a tool is invoked. Status dot pulses while running. Stops when done. Motion is feedback, not flourish.</div>
+    </div>
+    <div class="dont-card">
+      <div class="dd-label dont">✕ DECORATIVE ANIMATION</div>
+      <div class="dd-content dont">No parallax. No continuous ambient animation. No page transitions that delay information. Motion should never make the user wait.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM LOCKUP -->
+<section>
+  <div class="sec-label">08 — ECOSYSTEM</div>
+  <div class="sec-title">DTERMINAL<br>FAMILY</div>
+
+  <div style="margin-bottom:16px;font-size:10px;color:var(--dim);letter-spacing:0.15em;">PRODUCT RELATIONSHIPS</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:40px;">
+    <div style="background:var(--surface);padding:28px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <div style="width:24px;height:24px;border:1px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--orange);">◻</div>
+        <div style="font-weight:700;letter-spacing:0.1em;font-size:14px;">BOX</div>
+      </div>
+      <div style="font-size:10px;color:var(--dim);line-height:1.8;">Conversational Aptos wallet. The product. Built on Glove. Powered by Station.</div>
+      <div style="margin-top:16px;font-size:9px;color:var(--muted);letter-spacing:0.12em;">CONSUMER PRODUCT</div>
+    </div>
+    <div style="background:var(--surface);padding:28px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <div style="width:24px;height:24px;border:1px solid var(--dim);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--dim);">⬡</div>
+        <div style="font-weight:700;letter-spacing:0.1em;font-size:14px;color:var(--dim);">GLOVE</div>
+      </div>
+      <div style="font-size:10px;color:var(--dim);line-height:1.8;">Agentic runtime where tools control user experience. Powers Box's conversational interface.</div>
+      <div style="margin-top:16px;font-size:9px;color:var(--muted);letter-spacing:0.12em;">RUNTIME / FRAMEWORK</div>
+    </div>
+    <div style="background:var(--surface);padding:28px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <div style="width:24px;height:24px;border:1px solid var(--dim);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--dim);">⌗</div>
+        <div style="font-weight:700;letter-spacing:0.1em;font-size:14px;color:var(--dim);">STATION</div>
+      </div>
+      <div style="font-size:10px;color:var(--dim);line-height:1.8;">Background job infrastructure. station-signal, station-broadcast, station-kit. Foundation layer.</div>
+      <div style="margin-top:16px;font-size:9px;color:var(--muted);letter-spacing:0.12em;">INFRASTRUCTURE</div>
+    </div>
+  </div>
+
+  <div class="note">When Box is shown alongside Glove or Station branding, Box is the product — it always takes the orange primary. Glove and Station appear in dim color as infrastructure context. The hierarchy is clear: what the user touches is Box.</div>
+</section>
+
+</div><!-- /.page -->
+
+<footer>
+  <div>
+    <div class="footer-mark">
+      <div class="footer-mark-sq">◻</div>
+      <div class="footer-wordmark">BOX</div>
+    </div>
+    <div class="footer-sub">BRAND GUIDELINES v1.0</div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-rev">2025 · FOR INTERNAL USE</div>
+    <div class="footer-dterminal">A DTERMINAL PRODUCT</div>
+  </div>
+</footer>
+
+</body>
+</html>
